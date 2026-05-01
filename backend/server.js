@@ -209,21 +209,24 @@ app.post('/api/analyze', upload.single('media'), async (req, res) => {
     console.log(`📂 Analyzing file: ${filename} (${mimeType})`);
 
     // ── PRIMARY: Try Local PyTorch Model ─────────────────────────────────────
-    // User requested to use HongguLiu/Deepfake-Detection instead of APIs
+    let localResult = null;
     try {
       console.log('🔍 Attempting Local PyTorch Model analysis...');
-      const parsedJson = await analyzeWithLocalModel(req.file.buffer, filename);
-      console.log('✅ Local Model analysis successful — verdict:', parsedJson.verdict);
-      return res.json(parsedJson);
+      localResult = await analyzeWithLocalModel(req.file.buffer, filename);
+      console.log('✅ Local Model analysis successful — verdict:', localResult.verdict);
+      
+      // If Local Model is certain it's FAKE, we can trust it (XceptionNet is very accurate for GANs)
+      if (localResult.verdict === 'FAKE' && localResult.confidence > 85) {
+        return res.json(localResult);
+      }
     } catch (localError) {
       console.warn('⚠️ Local Model failed:', localError.message);
-      console.log('Falling back to Cloud APIs...');
     }
 
-    // ── FALLBACK 1: Try Gemini 1.5 Pro ───────────────────────────────────────
+    // ── HYBRID AUDIT: Trigger Gemini for REAL or Borderline results ───────────
     if (process.env.GEMINI_API_KEY) {
       try {
-        console.log('🔍 Attempting Gemini 1.5 Flash analysis...');
+        console.log('🔍 Triggering Gemini 1.5 Flash Forensic Audit...');
         const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
         const mediaPart = {
           inlineData: {
@@ -231,13 +234,12 @@ app.post('/api/analyze', upload.single('media'), async (req, res) => {
             mimeType
           }
         };
-        const prompt = getForensicPrompt();
+        const prompt = getForensicPrompt(req.body.inquiry || "");
         const result = await model.generateContent([prompt, mediaPart]);
         const responseText = result.response.text();
         const cleanJsonStr = responseText.replace(/```json/g, '').replace(/```/g, '').trim();
         const parsedJson = JSON.parse(cleanJsonStr);
         
-        // Normalize Gemini fields to ensure consistency
         const normalized = {
           verdict: parsedJson.verdict || 'NOT SURE',
           confidence: parsedJson.confidence || parsedJson.confidenceScore || 50,
@@ -246,15 +248,23 @@ app.post('/api/analyze', upload.single('media'), async (req, res) => {
           recommendations: parsedJson.recommendations || '',
           nutritionalAnalysis: parsedJson.nutritionalAnalysis || null
         };
-        
-        console.log('✅ Gemini analysis successful — verdict:', normalized.verdict);
+
+        // HYBRID LOGIC: If Gemini finds it FAKE, it overrides a local REAL
+        if (normalized.verdict === 'FAKE' || normalized.verdict === 'SUSPICIOUS') {
+          console.log('🚨 Gemini override: Flagged as FAKE/SUSPICIOUS');
+          return res.json(normalized);
+        }
+
+        // If both agree or local was missing, return Gemini's detailed report
+        console.log('✅ Gemini Audit complete — verdict:', normalized.verdict);
         return res.json(normalized);
       } catch (geminiError) {
-        console.warn('⚠️ Gemini failed:', geminiError.message);
-        console.warn('   Full error:', JSON.stringify(geminiError?.response?.data || geminiError.status || geminiError.code || 'unknown'));
-        console.log('Falling back...');
+        console.warn('⚠️ Gemini audit failed:', geminiError.message);
       }
     }
+
+    // Return local result as last resort if Gemini fails
+    if (localResult) return res.json(localResult);
 
     // ── FALLBACK 1: Anthropic LLM ────────────────────────────────────────────
     if (process.env.ANTHROPIC_API_KEY) {

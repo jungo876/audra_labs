@@ -2,10 +2,6 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, Activity, BrainCircuit, Globe, Lock, ArrowRight, ScanSearch, Menu, Sun, Moon, Zap, User, Gift, Trees, LogOut, FileEdit, BookOpen, Settings, ShieldAlert, Cpu, Network, Database, Terminal, Radar } from 'lucide-react';
 import SectionWrapper from './SectionWrapper';
-import Pricing from './Pricing';
-import Team from './Team';
-import Footer from './Footer';
-import Carousel from './Carousel';
 import './LandingPage.css';
 
 export default function LandingPage({ toolComponent, history = [], loadHistoryItem, setHistory, formatHistoryDate }) {
@@ -466,19 +462,7 @@ export default function LandingPage({ toolComponent, history = [], loadHistoryIt
         </div>
       </div>
 
-      {/* Side Scroll Indicator */}
-      <div className="landing-side-nav">
-        {Array.from({ length: dashCount }).map((_, i) => (
-          <div 
-            key={i} 
-            className={`landing-nav-dash ${activeIdx === i ? 'active' : ''}`}
-            onClick={() => {
-              const height = document.documentElement.scrollHeight - window.innerHeight;
-              window.scrollTo({ top: (i / dashCount) * height, behavior: 'smooth' });
-            }}
-          />
-        ))}
-      </div>
+
       {/* 01: The Reveal */}
       <SectionWrapper className={`section-centered hero-section ${isFullWidth ? 'full-width' : ''}`} id="section-01">
         <motion.div
@@ -509,347 +493,26 @@ export default function LandingPage({ toolComponent, history = [], loadHistoryIt
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="text-subtitle mt-2"
-            style={{ fontWeight: '400', color: 'var(--color-text-muted)', fontSize: '1.4rem', marginBottom: '2.5rem' }}
+            className="text-subtitle mt-1"
+            style={{ fontWeight: '400', color: 'var(--color-text-muted)', fontSize: '1.4rem', marginBottom: '0.5rem' }}
           >
             {taglines[taglineIdx]}
           </motion.p>
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            onClick={() => document.getElementById('section-08').scrollIntoView({ behavior: 'smooth' })}
-            className="primary-btn-premium"
-            style={{
-              padding: '1.25rem 3rem',
-              fontSize: '1.1rem',
-              fontWeight: '900',
-              fontFamily: 'Share Tech Mono',
-              letterSpacing: '0.1em',
-              background: 'var(--color-primary)',
-              color: 'var(--color-bg)',
-              border: 'none',
-              borderRadius: '50px',
-              cursor: 'pointer',
-              boxShadow: '0 20px 40px rgba(var(--color-primary-rgb), 0.3)',
-              transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-            }}
-          >
-            DEPLOY FORENSIC LAB
-          </motion.button>
         </motion.div>
       </SectionWrapper>
 
       {/* 08: Interactive Lab (The App) */}
       <SectionWrapper className={`lab-section ${isFullWidth ? 'full-width' : ''}`} id="section-08">
-        <div className="lab-header section-centered">
-          <h2 className="text-title">Interactive Lab</h2>
-          <p className="text-body-large">Test the intelligence engine live.</p>
+        <div className="lab-header section-centered" style={{ marginBottom: '1.5rem' }}>
+          <h2 className="text-title" style={{ fontSize: '1.8rem' }}>Interactive Lab</h2>
+          <p className="text-body-large" style={{ fontSize: '1rem' }}>Test the intelligence engine live.</p>
         </div>
         <div className="lab-container">
           {toolComponent}
         </div>
       </SectionWrapper>
 
-      {/* 02: The Mission */}
-      <SectionWrapper className={`section-centered ${isFullWidth ? 'full-width' : ''}`} id="section-02">
-        <h2 className="text-title">The Mission</h2>
-        <p className="text-body-large mt-2 max-w-800">
-          In an era of synthetic media, seeing is no longer believing. We equip journalists, independent investigators, and global fact-checkers with military-grade AI to unmask sophisticated digital manipulation before it goes viral.
-        </p>
-        <p className="text-body-large mt-2 max-w-800">
-          Our goal is to restore the "Noise-to-Signal" ratio in the global information ecosystem. By democratizing access to high-end forensic tools, we empower the guardians of truth to verify reality in real-time.
-        </p>
-      </SectionWrapper>
-
-      {/* 03: The Threat */}
-      <SectionWrapper className={`two-col ${isFullWidth ? 'full-width' : ''}`} id="section-03">
-        <div className="col-content">
-          <h2 className="text-title">The Threat</h2>
-          <p className="text-body-large">
-            Deepfakes, splicing, and AI-generated misinformation are proliferating at scale. Traditional verification methods—often relying on slow human oversight—cannot keep up with the exponential growth of generative models.
-          </p>
-          <p className="text-body-large mt-2">
-            This "Generative Misinformation" threat bypasses standard filters, spreading across encrypted channels and social networks faster than corrections can be made. Audra Labs provides the defensive layer needed to stop this cycle.
-          </p>
-        </div>
-        <div className="col-visual threat-visual">
-          <div className="threat-img-container">
-            <img 
-              src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop"
-              alt="The Threat - Digital Manipulation"
-              className="threat-img"
-            />
-            <div className="threat-overlay"></div>
-            <div className="threat-label">THREAT DETECTED</div>
-          </div>
-        </div>
-      </SectionWrapper>
-
-      {/* 03.5: Intelligence Feed */}
-      <SectionWrapper className={`bg-alt ${isFullWidth ? 'full-width' : ''}`} id="section-intel">
-        <div className="section-centered">
-          <div className="tactical-label">GLOBAL INTELLIGENCE FEED</div>
-          <h2 className="text-title">Active Counter-Measures</h2>
-          <div className="intel-feed-container premium-card mt-3">
-             <div className="intel-row">
-               <span className="intel-time">[08:42:15]</span>
-               <span className="intel-status status-alert">ALERT</span>
-               <span className="intel-msg">Synthetic video detected in Southeast Asian election cycle. Deepfake suppressed.</span>
-             </div>
-             <div className="intel-row">
-               <span className="intel-time">[08:31:04]</span>
-               <span className="intel-status status-verify">VERIFY</span>
-               <span className="intel-msg">Reuters Fact Check: Satellite imagery confirmed authentic via metadata hash.</span>
-             </div>
-             <div className="intel-row">
-               <span className="intel-time">[08:15:22]</span>
-               <span className="intel-status status-scan">SCAN</span>
-               <span className="intel-msg">Batch scan complete: 4,200 assets analyzed. Neural signatures: 0.04% variance.</span>
-             </div>
-             <div className="intel-row">
-               <span className="intel-time">[07:58:49]</span>
-               <span className="intel-status status-alert">ALERT</span>
-               <span className="intel-msg">Coordinated generative misinformation campaign identified in Eastern Europe.</span>
-             </div>
-          </div>
-        </div>
-      </SectionWrapper>
-
-
-      {/* 05: Step 1 - Ingest */}
-      <SectionWrapper className={`two-col-reverse ${isFullWidth ? 'full-width' : ''}`} id="section-05">
-        <div className="col-visual ingest-visual">
-          <img 
-            src="https://picsum.photos/seed/audra_ingest_7/800/500" 
-            alt="Forensic Ingest" 
-            className="step-visual-img"
-          />
-        </div>
-        <div className="col-content">
-          <h3 className="step-label">Step 01</h3>
-          <h2 className="text-title">Ingest</h2>
-          <p className="text-body-large">
-            Secure, drag-and-drop ingestion of images and video. We support high-resolution inputs and ensure local hashing before transmission.
-          </p>
-        </div>
-      </SectionWrapper>
-
-      {/* 06: Step 2 - Analyze */}
-      <SectionWrapper className={`two-col ${isFullWidth ? 'full-width' : ''}`} id="section-06">
-        <div className="col-content">
-          <h3 className="step-label">Step 02</h3>
-          <h2 className="text-title">Analyze</h2>
-          <p className="text-body-large">
-            The neural network scans the media pixel-by-pixel, extracting metadata and performing Error Level Analysis (ELA) to find hidden inconsistencies.
-          </p>
-        </div>
-        <div className="col-visual analyze-visual">
-          <div className="analysis-graph-container">
-            <img 
-              src="https://picsum.photos/seed/audra_analysis_9/800/500" 
-              alt="Neural Analysis" 
-              className="step-visual-img"
-            />
-            <div className="scanning-beam"></div>
-            <div className="data-overlay-pulse">
-              <Activity size={40} className="pulse-icon-mini" />
-            </div>
-          </div>
-        </div>
-      </SectionWrapper>
-
-      {/* 07: Step 3 - Verdict */}
-      <SectionWrapper className={`two-col-reverse ${isFullWidth ? 'full-width' : ''}`} id="section-07">
-        <div className="col-visual verdict-visual">
-          <div className="sample-verdict-card premium-card">
-            <div className="verdict-card-header">
-               <ShieldCheck size={24} className="glow-icon" />
-               <span>FORENSIC VERDICT: MANIPULATED</span>
-            </div>
-            <div className="verdict-score-row">
-              <span className="score-value">94.8%</span>
-              <span className="score-label">CONFIDENCE SCORE</span>
-            </div>
-            <img 
-              src="https://picsum.photos/seed/audra_verdict_7/600/350" 
-              alt="Sample Forensic Report" 
-              className="sample-report-img"
-            />
-          </div>
-        </div>
-        <div className="col-content">
-          <h3 className="step-label">Step 03</h3>
-          <h2 className="text-title">The Verdict</h2>
-          <p className="text-body-large">
-            A definitive, plain-English forensic report. Clear confidence scores, highlighted suspicious regions, and actionable next steps.
-          </p>
-        </div>
-      </SectionWrapper>
-
-      {/* Tactical Divider */}
-      <div className="section-divider">
-        <div className="divider-line"></div>
-        <div className="divider-tag">DETECTION VECTORS</div>
-        <div className="divider-line"></div>
-      </div>
-
-      {/* 07.5: Carousel Showcase */}
-      <SectionWrapper className={`section-centered bg-alt ${isFullWidth ? 'full-width' : ''}`} id="section-showcase" style={{ padding: '2rem 0 4rem 0', maxWidth: '100%' }}>
-        <div style={{ padding: '0 2rem', width: '100%', maxWidth: '1400px', textAlign: 'left', marginBottom: '1rem', margin: '0 auto' }}>
-          <h2 className="text-title" style={{ fontSize: '2.5rem' }}>Detection Vectors</h2>
-          <p className="text-body-large">Explore the intelligence engine's capabilities.</p>
-        </div>
-        <Carousel />
-      </SectionWrapper>
-
-
-      {/* 09: Scalability */}
-      <SectionWrapper className={`two-col ${isFullWidth ? 'full-width' : ''}`} id="section-09">
-        <div className="col-content">
-          <Globe size={40} className="section-icon mb-1" />
-          <h2 className="text-title">Global Scale</h2>
-          <p className="text-body-large">
-            Built on a serverless architecture designed for high-throughput newsrooms. Analyze thousands of images per hour with zero latency degradation.
-          </p>
-        </div>
-         <div className="col-visual scale-visual">
-            <img 
-              src={globalHubs[scaleIdx]} 
-              alt="Global Intelligence" 
-              className="step-visual-img"
-              key={scaleIdx}
-            />
-            <div className="grid-overlay"></div>
-            <div className="scanning-beam"></div>
-         </div>
-      </SectionWrapper>
-
-      {/* 10: Pricing */}
-      <SectionWrapper className={`section-centered bg-alt ${isFullWidth ? 'full-width' : ''}`} id="section-10">
-        <h2 className="text-title">Pricing</h2>
-        <p className="text-body-large">Transparent tiers for verification at any scale.</p>
-        <Pricing />
-      </SectionWrapper>
-
-      {/* 11: Team */}
-      <SectionWrapper className={`section-centered ${isFullWidth ? 'full-width' : ''}`} id="section-11">
-        <h2 className="text-title">The Operatives</h2>
-        <p className="text-body-large">Meet the intelligence behind the platform.</p>
-        <Team />
-      </SectionWrapper>
-
-      {/* 12: Integrity */}
-      <SectionWrapper className={`two-col-reverse ${isFullWidth ? 'full-width' : ''}`} id="section-12">
-        <div className="col-visual lock-visual">
-           <Lock size={120} strokeWidth={1} className="lock-icon" />
-        </div>
-        <div className="col-content">
-          <h2 className="text-title">Zero-Knowledge</h2>
-          <p className="text-body-large">
-            We don't train on your data. All uploaded media is processed in memory and immediately discarded. Your journalistic integrity remains uncompromised.
-          </p>
-        </div>
-      </SectionWrapper>
-
-      {/* 13: Case Studies */}
-      <SectionWrapper className={`section-centered ${isFullWidth ? 'full-width' : ''}`} id="section-13">
-        <div className="tactical-label">OPERATIONAL PARTNERS</div>
-        <h2 className="text-title">Trusted By Global Newsrooms</h2>
-        <div className="trusted-logos-marquee mt-4">
-          <div className="marquee-content">
-            <div className="logo-placeholder">Reuters Fact Check</div>
-            <div className="logo-placeholder">AP News</div>
-            <div className="logo-placeholder">Bellingcat</div>
-            <div className="logo-placeholder">AFP Fact Check</div>
-            <div className="logo-placeholder">Full Fact</div>
-            <div className="logo-placeholder">BBC Verify</div>
-            {/* Duplicate for infinite loop */}
-            <div className="logo-placeholder">Reuters Fact Check</div>
-            <div className="logo-placeholder">AP News</div>
-            <div className="logo-placeholder">Bellingcat</div>
-            <div className="logo-placeholder">AFP Fact Check</div>
-            <div className="logo-placeholder">Full Fact</div>
-            <div className="logo-placeholder">BBC Verify</div>
-          </div>
-        </div>
-      </SectionWrapper>
-
-      {/* Sections 09-12 omitted for brevity as they are already in the file */}
-
-      {/* 13.7: Final Mission Statement */}
-      <SectionWrapper className={`section-centered ${isFullWidth ? 'full-width' : ''}`} id="section-mission-final">
-        <div className="mission-container" style={{ padding: '4rem', background: 'var(--color-bg-alt)', borderRadius: '32px', border: '1px solid var(--color-border)', width: '100%' }}>
-          <div className="tactical-label">[ MISSION_PROTOCOL ]</div>
-          <h2 className="text-hero" style={{ fontSize: '3rem', margin: '1rem 0' }}>Defending the Information Ecosystem</h2>
-          <p className="text-body-large mx-auto" style={{ maxWidth: '900px' }}>
-            In a world where AI can fabricate reality, truth remains the ultimate currency. 
-            Audra Labs is the defensive layer for truth, ensuring that every piece of media 
-            can be verified, authenticated, and trusted.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '4rem', marginTop: '3rem' }}>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '3rem', fontWeight: 900, color: 'var(--color-primary)', fontFamily: 'Orbitron' }}>900%</div>
-              <div style={{ fontSize: '0.8rem', opacity: 0.6, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Attack Rise</div>
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '3rem', fontWeight: 900, color: 'var(--color-primary)', fontFamily: 'Orbitron' }}>0.04ms</div>
-              <div style={{ fontSize: '0.8rem', opacity: 0.6, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Scan Latency</div>
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '3rem', fontWeight: 900, color: 'var(--color-primary)', fontFamily: 'Orbitron' }}>∞</div>
-              <div style={{ fontSize: '0.8rem', opacity: 0.6, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Verified Trust</div>
-            </div>
-          </div>
-        </div>
-      </SectionWrapper>
-
-      {/* 14: Final Verdict (CTA) */}
-      <SectionWrapper className={`section-centered footer-section ${isFullWidth ? 'full-width' : ''}`} id="section-14">
-        <div className="cta-cinematic-bg">
-          <div className="scanning-beam-horizontal"></div>
-          <div className="forensic-grid-pattern"></div>
-        </div>
-        <div className="cta-content-wrapper">
-          <ShieldCheck size={80} className="section-icon mb-2 glow-icon" />
-          <h2 className="text-title display-large">Ready for the truth?</h2>
-          <p className="text-body-large mb-3">Join the global network of truth-seekers and journalists.</p>
-          <button 
-            className="cta-button-premium mt-3"
-            onClick={() => document.getElementById('section-08').scrollIntoView({ behavior: 'smooth' })}
-          >
-            START INVESTIGATING <ArrowRight size={20} />
-          </button>
-        </div>
-      </SectionWrapper>
-
-      {/* 15: Hackathon Special */}
-      <SectionWrapper className={`section-centered bg-alt ${isFullWidth ? 'full-width' : ''}`} id="section-hackathon" style={{ padding: '8rem 2rem' }}>
-        <div className="tactical-label">AUDRA_HACK_v1.0</div>
-        <h2 className="text-hero" style={{ fontSize: '4rem', color: 'var(--color-primary)' }}>Hackathon Intelligence</h2>
-        <div className="hackathon-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginTop: '4rem', width: '100%' }}>
-           <div className="premium-card" style={{ padding: '2rem', textAlign: 'left' }}>
-             <Zap className="mb-1" style={{ color: 'var(--color-primary)' }} />
-             <h3>Rapid Deployment</h3>
-             <p>Optimized for real-time demonstration. Zero-latency analysis pipelines built for high-pressure environments.</p>
-           </div>
-           <div className="premium-card" style={{ padding: '2rem', textAlign: 'left' }}>
-             <Activity className="mb-1" style={{ color: 'var(--color-primary)' }} />
-             <h3>Stress Tested</h3>
-             <p>Reliable forensic scanning even under extreme network load. Built for global newsrooms and hackathon judges alike.</p>
-           </div>
-           <div className="premium-card" style={{ padding: '2rem', textAlign: 'left' }}>
-             <BrainCircuit className="mb-1" style={{ color: 'var(--color-primary)' }} />
-             <h3>Visionary AI</h3>
-             <p>Powered by the latest Gemini 1.5 Flash models for precise detection of AI-generated artifacts.</p>
-           </div>
-        </div>
-      </SectionWrapper>
-
-      {/* Footer */}
-      <Footer />
-      
-      {/* Privacy & Terms Links (Tactical Overlay for easy access) */}
+      {/* Footer Overlay (Tactical Links) */}
       <div className="tactical-footer-links" style={{ 
         padding: '2rem 3rem', 
         display: 'flex', 
@@ -903,82 +566,42 @@ export default function LandingPage({ toolComponent, history = [], loadHistoryIt
             >
               <LogOut size={64} color="var(--color-primary)" style={{ marginBottom: '2.5rem' }} />
               <p style={{ color: 'var(--color-text-muted)', fontSize: '1rem', marginBottom: '3rem', lineHeight: '1.8', fontFamily: 'Inter, sans-serif' }}>
-                Are you sure you want to sign out from <strong style={{ color: 'var(--color-text)' }}>Audra Lab</strong>? 
-                <br/>All active forensic telemetry will be safely encrypted.
+                Are you sure you want to sign out?
               </p>
               <div style={{ display: 'flex', gap: '1.5rem' }}>
                 <button 
                   onClick={() => setIsLogoutConfirmOpen(false)}
-                  style={{ flex: 1, padding: '1.25rem', background: 'transparent', border: 'none', color: 'var(--color-text-muted)', cursor: 'pointer', fontFamily: 'Share Tech Mono', fontWeight: '500', fontSize: '0.9rem', transition: 'all 0.2s ease' }}
-                  onMouseOver={(e) => { e.currentTarget.style.color = 'var(--color-text)'; e.currentTarget.style.textDecoration = 'underline'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.color = 'var(--color-text-muted)'; e.currentTarget.style.textDecoration = 'none'; }}
+                  style={{ flex: 1, padding: '1.25rem', background: 'transparent', border: 'none', color: 'var(--color-text-muted)', cursor: 'pointer', fontFamily: 'Share Tech Mono', fontWeight: '500' }}
                 >
                   CANCEL
                 </button>
-                  <button 
-                    onClick={handleSignOut}
-                    style={{ 
-                      flex: 1.5, 
-                      padding: '1.25rem', 
-                      background: 'var(--color-primary)', 
-                      border: 'none', 
-                      color: 'var(--color-bg)', // Dynamic text color for proper contrast across themes
-                      borderRadius: '14px', 
+                <button 
+                  onClick={handleSignOut}
+                  style={{ 
+                    flex: 1.5, 
+                    padding: '1.25rem', 
+                    background: 'var(--color-primary)', 
+                    border: 'none', 
+                    color: 'var(--color-bg)',
+                    borderRadius: '14px', 
                     cursor: 'pointer', 
                     fontFamily: 'Share Tech Mono', 
-                    fontWeight: '900', 
-                    fontSize: '1.1rem', 
-                    transition: 'all 0.2s ease', 
-                    boxShadow: '0 15px 40px rgba(var(--color-primary-rgb), 0.4)' 
-                  }}
-                  onMouseOver={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-3px)';
-                    e.currentTarget.style.filter = 'brightness(1.1)';
-                  }}
-                  onMouseOut={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.filter = 'none';
+                    fontWeight: '900'
                   }}
                 >
-                  CONFIRM SIGN OUT
+                  CONFIRM
                 </button>
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-      {/* Revenue Model Section */}
-      <SectionWrapper className={`section-centered bg-alt ${isFullWidth ? 'full-width' : ''}`} id="section-revenue" style={{ padding: '6rem 2rem' }}>
-        <div className="tactical-label">STRATEGIC_REVENUE_ENGINE</div>
-        <h2 className="text-title" style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>Operational Scale</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', maxWidth: '1200px', margin: '0 auto', textAlign: 'left' }}>
-          <div className="premium-card" style={{ padding: '2.5rem' }}>
-            <h3 style={{ color: 'var(--color-primary)', fontFamily: 'Share Tech Mono', marginBottom: '1rem' }}>01. Per-Scan API</h3>
-            <p style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}>
-              Designed for high-frequency platforms. We operate on a transaction-based model similar to food-delivery APIs, charging per verification event.
-            </p>
-          </div>
-          <div className="premium-card" style={{ padding: '2.5rem' }}>
-            <h3 style={{ color: 'var(--color-primary)', fontFamily: 'Share Tech Mono', marginBottom: '1rem' }}>02. Revenue Share</h3>
-            <p style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}>
-              Partner with major newsrooms to provide forensic insurance. We take a percentage of the content-protection budget for guaranteed verification uptime.
-            </p>
-          </div>
-          <div className="premium-card" style={{ padding: '2.5rem' }}>
-            <h3 style={{ color: 'var(--color-primary)', fontFamily: 'Share Tech Mono', marginBottom: '1rem' }}>03. Tactical Support</h3>
-            <p style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}>
-              On-demand human-in-the-loop forensic experts for mission-critical verdicts. Billed as an hourly high-performance forensic consultant.
-            </p>
-          </div>
-        </div>
-      </SectionWrapper>
 
-      {/* Footer */}
       <footer style={{ padding: '4rem 2rem', borderTop: '1px solid rgba(var(--color-text-rgb), 0.1)', textAlign: 'center', background: 'var(--color-bg)' }}>
         <ScanSearch size={32} color="var(--color-primary)" style={{ marginBottom: '1rem' }} />
         <div style={{ fontFamily: 'Share Tech Mono', letterSpacing: '0.2em', fontWeight: '900', color: 'var(--color-text)', marginBottom: '1rem' }}>AUDRA_LABS // v2.0.4</div>
         <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', maxWidth: '600px', margin: '0 auto' }}>
-          Developed for the Global Information Integrity Hackathon. Built on PyTorch XceptionNet backbones. All rights reserved.
+          Developed for the Global Information Integrity Hackathon. Built on PyTorch XceptionNet backbones.
         </div>
       </footer>
     </div>

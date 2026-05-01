@@ -6,13 +6,14 @@ const getForensicPrompt = (userInquiry = "") => {
   return `You are a forensic image analyst. Analyze the provided image and determine if it is AI-generated, manipulated, or real.${inquiryInstruction}
 
 Look specifically for:
-- Unnatural skin texture or smoothness (AI skin looks "plastic")
-- Background blur inconsistencies
-- Lighting that doesn't match the scene
-- Extra/missing fingers or distorted hands
-- Text that looks garbled or blurry
-- Eyes that look glassy or asymmetrical
-- JPEG artifacts in unusual places
+- "AI Concept Art" style (overly perfect lighting, surreal composition)
+- Unnatural skin texture or smoothness (AI skin looks "plastic" or "airbrushed")
+- Background blur inconsistencies (depth of field that doesn't follow physics)
+- Semantic errors (objects merging, nonsensical text in background)
+- Lighting that doesn't match the scene or subject
+- Extra/missing fingers, distorted hands, or impossible anatomy
+- Eyes that look glassy, asymmetrical, or have "dead" reflections
+- Frequency domain artifacts or unusual JPEG noise patterns
 
 CRITICAL: Ignore the filename completely. ONLY analyze the actual visual pixel content. 
 
@@ -31,7 +32,7 @@ Respond ONLY in this exact JSON format, with no markdown formatting or extra tex
   }
 }
 
-Be decisive. If confidence is above 75%, call it FAKE or REAL. Never say NOT SURE unless confidence is below 65%.`;
+Be decisive. If confidence is above 65%, call it FAKE or REAL. Only use SUSPICIOUS for borderline cases (55-65%). Never say NOT SURE unless confidence is below 55%. If you see unnatural skin or airbrushing, lean towards FAKE.`;
 };
 
 module.exports = { getForensicPrompt };

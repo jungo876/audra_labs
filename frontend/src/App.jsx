@@ -10,9 +10,8 @@ import './App.css';
 function humanizeVerdict(verdict) {
   if (!verdict) return 'NOT SURE';
   const v = verdict.toUpperCase().trim();
-  if (v === 'FAKE' || v.includes('MANIPULATED')) return 'FAKE';
+  if (v === 'FAKE' || v.includes('MANIPULATED') || v === 'SUSPICIOUS') return 'FAKE';
   if (v === 'REAL' || v.includes('AUTHENTIC') || v === 'VERIFIED') return 'REAL';
-  if (v === 'SUSPICIOUS' || v === 'NOT SURE') return 'NOT SURE';
   return 'NOT SURE';
 }
 
@@ -214,42 +213,50 @@ function App() {
                   </button>
                 </div>
                 
-                <div className="history-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
+                <div className="history-grid" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                   {history.map(item => (
                     <div key={item.id} className="history-card premium-card" style={{ 
-                      position: 'relative', overflow: 'hidden', background: 'var(--card-bg)', 
-                      borderRadius: '16px', border: '1px solid var(--color-border)',
-                      display: 'flex', flexDirection: 'column'
+                      position: 'relative', overflow: 'hidden', background: 'var(--color-bg-panel)', 
+                      borderRadius: '12px', border: '1px solid var(--color-border)',
+                      display: 'grid', gridTemplateColumns: '150px 1fr 120px', alignItems: 'center', gap: '1.5rem',
+                      padding: '0.75rem'
                     }}>
-                      <div style={{ position: 'relative', width: '100%', height: '160px', overflow: 'hidden', cursor: 'pointer' }} onClick={() => loadHistoryItem(item)}>
-                        <img src={item.thumbnail} alt="Analysis thumbnail" style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(0.3)' }} />
+                      <div style={{ position: 'relative', width: '100%', height: '100px', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer' }} onClick={() => loadHistoryItem(item)}>
+                        <img src={item.thumbnail} alt="Analysis thumbnail" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         <div style={{
                           position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.6)',
                           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                          opacity: 0, transition: 'all 0.3s ease', gap: '0.5rem'
+                          opacity: 0, transition: 'all 0.3s ease'
                         }}
                         onMouseOver={(e) => e.currentTarget.style.opacity = 1}
                         onMouseOut={(e) => e.currentTarget.style.opacity = 0}
                         >
-                          <span style={{ fontSize: '0.8rem', fontWeight: '900', color: 'var(--color-primary)', letterSpacing: '0.1em' }}>VIEW REPORT</span>
+                          <span style={{ fontSize: '0.6rem', fontWeight: '900', color: 'var(--color-primary)', letterSpacing: '0.1em' }}>RE-OPEN</span>
                         </div>
                       </div>
                       
-                      <div className="history-info" style={{ padding: '1.25rem' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                      <div className="history-info" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                           <span style={{
-                            padding: '0.3rem 0.6rem', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 900,
-                            backgroundColor: item.verdict === 'FAKE' ? 'rgba(255, 59, 48, 0.1)' : item.verdict === 'REAL' ? 'rgba(52, 199, 89, 0.1)' : 'rgba(255, 149, 0, 0.1)',
-                            color: item.verdict === 'FAKE' ? 'var(--color-danger)' : item.verdict === 'REAL' ? 'var(--color-success)' : 'var(--color-warning)',
-                            border: `1px solid ${item.verdict === 'FAKE' ? 'rgba(255, 59, 48, 0.2)' : item.verdict === 'REAL' ? 'rgba(52, 199, 89, 0.2)' : 'rgba(255, 149, 0, 0.2)'}`
+                            padding: '0.2rem 0.5rem', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 900,
+                            backgroundColor: item.verdict === 'FAKE' ? 'rgba(255, 59, 48, 0.1)' : 'rgba(52, 199, 89, 0.1)',
+                            color: item.verdict === 'FAKE' ? 'var(--color-danger)' : 'var(--color-success)',
+                            border: `1px solid ${item.verdict === 'FAKE' ? 'rgba(255, 59, 48, 0.2)' : 'rgba(52, 199, 89, 0.2)'}`
                           }}>
-                            {item.verdict === 'FAKE' ? '❌ FAKE' : item.verdict === 'REAL' ? '✅ REAL' : '⚠️ SUSPICIOUS'}
+                            {item.verdict}
                           </span>
-                          <span style={{ fontFamily: 'Share Tech Mono', fontSize: '1.1rem', fontWeight: 900, color: 'var(--color-primary)' }}>{Math.round(item.score)}%</span>
+                          <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', fontWeight: '700' }}>
+                            {formatHistoryDate(item.date)}
+                          </span>
                         </div>
-                        <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', fontWeight: '700', marginTop: '0.5rem' }}>
-                          {formatHistoryDate(item.date)}
-                        </div>
+                        <p style={{ fontSize: '0.85rem', color: 'var(--color-text)', fontWeight: '500', margin: 0, lineHeight: 1.4, maxWidth: '600px' }}>
+                          {item.summary || "No forensic summary provided."}
+                        </p>
+                      </div>
+
+                      <div style={{ textAlign: 'right' }}>
+                        <div style={{ fontSize: '0.6rem', color: 'var(--color-text-muted)', fontWeight: '900', letterSpacing: '0.1em', marginBottom: '0.25rem' }}>INTELLIGENCE_SCORE</div>
+                        <div style={{ fontFamily: 'Share Tech Mono', fontSize: '1.5rem', fontWeight: 900, color: 'var(--color-primary)' }}>{Math.round(item.score)}%</div>
                       </div>
                     </div>
                   ))}
